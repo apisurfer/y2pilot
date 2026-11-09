@@ -1,5 +1,4 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useEffect } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
 import App from '~/App'
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, seoHead } from '~/lib/seo'
 
@@ -23,23 +22,6 @@ export const Route = createFileRoute('/')({
       { type: 'application/ld+json', children: JSON.stringify(jsonLd) },
     ],
   }),
-  // Legacy share links used /?p=:playlistId. Parse it so we can redirect.
-  validateSearch: (search: Record<string, unknown>): { p?: string } =>
-    typeof search.p === 'string' && search.p ? { p: search.p } : {},
-  component: IndexRoute,
+  // Legacy /?p=:id share links are 301'd to /p/:id by public/_worker.js.
+  component: App,
 })
-
-function IndexRoute() {
-  const { p } = Route.useSearch()
-  const navigate = useNavigate()
-
-  // Redirect legacy /?p=:id links on the client. Keep rendering <App /> until
-  // then so the markup matches the prerendered HTML during hydration.
-  useEffect(() => {
-    if (p) {
-      navigate({ to: '/p/$playlistId', params: { playlistId: p }, replace: true })
-    }
-  }, [p, navigate])
-
-  return <App />
-}

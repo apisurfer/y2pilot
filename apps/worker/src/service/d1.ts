@@ -7,6 +7,8 @@ export interface Playlist {
   emoji: string | null
   ownerToken: string | null
   videoIds: Array<string>
+  // Cached video titles, aligned with videoIds; null where never fetched.
+  videoTitles: Array<string | null>
 }
 
 interface VideoRow {
@@ -96,10 +98,12 @@ export async function getPlaylist(env: Env, id: string): Promise<Playlist | null
   if (!meta) return null
 
   const {results} = await env.DB.prepare(
-    `SELECT video_id FROM playlist_videos WHERE playlist_id = ? ORDER BY position`,
+    `SELECT pv.video_id, v.title
+     FROM playlist_videos pv LEFT JOIN videos v ON v.id = pv.video_id
+     WHERE pv.playlist_id = ? ORDER BY pv.position`,
   )
     .bind(id)
-    .all<{video_id: string}>()
+    .all<{video_id: string; title: string | null}>()
 
   return {
     id: meta.id,
@@ -107,6 +111,7 @@ export async function getPlaylist(env: Env, id: string): Promise<Playlist | null
     emoji: meta.emoji,
     ownerToken: meta.owner_token,
     videoIds: results.map((r) => r.video_id),
+    videoTitles: results.map((r) => r.title),
   }
 }
 

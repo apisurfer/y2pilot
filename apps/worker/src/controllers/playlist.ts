@@ -72,6 +72,7 @@ export async function getPlaylist(req: FixedIttyRequest, env: Env): Promise<Resp
     name: playlist.name,
     emoji: playlist.emoji,
     videoIds: playlist.videoIds,
+    videoTitles: playlist.videoTitles,
     isOwner,
   }), getResponseConf(200))
 }

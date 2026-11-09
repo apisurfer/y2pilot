@@ -371,8 +371,8 @@ export default function App() {
   }, [isPlaylistDirty, isMetaDirty, isForeign])
 
   // --- Document title reflects the playlist's emoji + title ---
-  // Format: "<emoji> <title> - y2pilot", with each part optional ("YouTube
-  // playlist - y2pilot" when neither is set). Matches public/_worker.js.
+  // Format: "<emoji> <title> - y2pilot". Unnamed playlists keep the title
+  // public/_worker.js derived from their videos, else "YouTube playlist".
   useEffect(() => {
     // Keep the server-rendered title until the playlist has loaded.
     if (isLoadingPlaylist) return
@@ -381,7 +381,12 @@ export default function App() {
       .join(' ')
     // Keep the landing page's SEO title until a playlist exists.
     if (!prefix && !playlistId && !routePlaylistId) return
-    document.title = `${prefix || 'YouTube playlist'} - y2pilot`
+    const serverSeo = window.__PLAYLIST_SEO__
+    const unnamedTitle =
+      serverSeo?.id === (playlistId ?? routePlaylistId)
+        ? serverSeo.title
+        : 'YouTube playlist - y2pilot'
+    document.title = prefix ? `${prefix} - y2pilot` : unnamedTitle
   }, [
     playlistEmoji,
     playlistName,
@@ -389,6 +394,14 @@ export default function App() {
     routePlaylistId,
     isLoadingPlaylist,
   ])
+
+  // Drop the server-rendered playlist summary (public/_worker.js) once this
+  // session moves on to another playlist, so screen readers don't read a
+  // stale one.
+  useEffect(() => {
+    if (!playlistId || window.__PLAYLIST_SEO__?.id === playlistId) return
+    document.getElementById('playlist-summary')?.remove()
+  }, [playlistId])
 
   // --- Page focus / visibility management ---
   useEffect(() => {

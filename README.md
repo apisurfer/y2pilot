@@ -66,7 +66,12 @@ pnpm worker:dev   # worker on http://localhost:8787
 
 ## Playlist page metadata
 
-The web app is hosted on Cloudflare Pages. `apps/web/public/_worker.js` runs on `/p/*` (see `_routes.json`), looks the playlist up through the worker API and writes its title, description, canonical URL and `index, follow` into the served HTML. Playlists that don't exist return a 404 and stay `noindex`.
+The web app is hosted on Cloudflare Pages. `apps/web/public/_worker.js` runs on `/` and `/p/*` (see `_routes.json`):
+
+- `/p/:id` looks the playlist up through the worker API and writes its title, description, canonical URL and `index, follow` into the served HTML, plus a visually hidden summary (name and video titles linking to YouTube) for crawlers. Missing playlists and malformed ids return a 404 and stay `noindex`. If the API is unreachable it returns a 503 with `Retry-After` so crawlers retry instead of seeing `noindex`.
+- `/?p=:id` (legacy share links) 301s to `/p/:id`.
+
+Video titles come from the API's oembed cache, so deploy the worker API before the web app.
 
 It reads the API URL from the `VITE_WORKER_URL` environment variable at runtime, so that variable has to be set on the Pages project itself (not only at build time). Without it playlist pages still load, but keep the generic `noindex` head.
 
