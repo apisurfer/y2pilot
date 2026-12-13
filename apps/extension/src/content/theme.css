@@ -1,0 +1,32 @@
+/* Colors and text for our elements on YouTube pages, shared by their shadow roots.
+   YouTube marks its dark theme with a `dark` attribute on <html>. */
+
+:host {
+  --bg: #f2f2f2;
+  --bg-hover: #e5e5e5;
+  --panel: #fff;
+  --text: #0f0f0f;
+  --muted: #606060;
+  --accent: #e5484d;
+  --error: #cf222e;
+
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+}
+
+:host-context(html[dark]) {
+  --bg: #272727;
+  --bg-hover: #3f3f3f;
+  --panel: #212121;
+  --text: #f1f1f1;
+  --muted: #aaa;
+  --error: #ff8182;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}

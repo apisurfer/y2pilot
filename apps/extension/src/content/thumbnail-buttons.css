@@ -1,0 +1,51 @@
+/* The "+" button on video thumbnails, inside a shadow root on YouTube pages. It shows
+   when the video is in a playlist or the add failed. thumbnail-buttons.ts
+   also shows it while the pointer is over the thumbnail. */
+
+:host {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+:host(:focus-within),
+:host(.added),
+:host(.error) {
+  opacity: 1;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 75%);
+  color: #fff;
+  font:
+    700 16px/1 Roboto,
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e5484d;
+}
+
+button:disabled {
+  cursor: progress;
+}
+
+:host(.added) button {
+  background: #1a7f37;
+}
+
+:host(.error) button {
+  background: #cf222e;
+}

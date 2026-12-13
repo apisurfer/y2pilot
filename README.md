@@ -75,6 +75,10 @@ Video titles come from the API's oembed cache, so deploy the worker API before t
 
 It reads the API URL from the `VITE_WORKER_URL` environment variable at runtime, so that variable has to be set on the Pages project itself (not only at build time). Without it playlist pages still load, but keep the generic `noindex` head.
 
+## Chrome extension
+
+`apps/extension` adds a y2pilot button to YouTube videos, so you can add a video to a playlist without leaving YouTube and then open the playlist on y2pilot.com. It has its own toolchain and lockfile. See [apps/extension/README.md](apps/extension/README.md).
+
 ## Other scripts
 
 ```

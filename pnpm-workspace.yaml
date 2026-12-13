@@ -1,5 +1,7 @@
 packages:
   - 'apps/*'
+  # The extension has its own lockfile and toolchain: see apps/extension/README.md.
+  - '!apps/extension'
 allowBuilds:
   esbuild: true
   fsevents: true

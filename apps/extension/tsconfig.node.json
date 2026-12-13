@@ -1,0 +1,10 @@
+{
+  // The build configs and the manifest, which run in Node at build time. Same strict
+  // settings as tsconfig.json, with Node types and no DOM.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2024"],
+    "types": ["node", "chrome"]
+  },
+  "include": ["*.ts"]
+}

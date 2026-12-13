@@ -1,0 +1,5 @@
+# The extension is its own pnpm project, with its own lockfile and the Node and
+# pnpm versions pinned in package.json devEngines. The root workspace leaves it out.
+saveExact: true
+allowBuilds:
+  esbuild: true

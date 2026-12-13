@@ -31,3 +31,5 @@ wrangler.toml
 # Database
 db-bup
 apps/worker/migrations/seed.sql
+# Chrome extension packages
+apps/extension/*.zip

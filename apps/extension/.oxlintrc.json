@@ -1,0 +1,149 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "react",
+    "import",
+    "jsx-a11y",
+    "promise",
+    "vitest",
+    "unicorn",
+    "node",
+    "oxc"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "varsIgnorePattern": "^_",
+        "argsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "array-callback-return": "error",
+    "curly": "error",
+    "default-case-last": "error",
+    "default-param-last": "error",
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-case-declarations": "error",
+    "no-console": ["error", { "allow": ["warn", "error"] }],
+    "no-fallthrough": "error",
+    "no-return-assign": "error",
+    "no-self-compare": "error",
+    "no-template-curly-in-string": "error",
+    "no-useless-return": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "preserve-caught-error": "error",
+    "radix": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    // No barrel files. Catches `export *` only; named re-exports are left to review.
+    "oxc/no-barrel-file": ["error", { "threshold": 0 }],
+    "react/button-has-type": "error",
+    "react/exhaustive-deps": "error",
+    "react/immutability": "error",
+    "react/jsx-no-script-url": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/no-danger": "error",
+    "react/purity": "error",
+    "react/refs": "error",
+    "react/rules-of-hooks": "error",
+    "react/set-state-in-effect": "error",
+    "react/static-components": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/consistent-type-exports": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-base-to-string": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/no-misused-promises": ["error", { "checksVoidReturn": { "attributes": false } }],
+    "typescript/no-misused-spread": "error",
+    "typescript/no-redundant-type-constituents": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-assertion": "error",
+    // Require `return await` only where leaving it out lets a rejection skip a catch or finally.
+    "typescript/return-await": ["error", "error-handling-correctness-only"],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      { "considerDefaultExhaustiveForUnions": true }
+    ],
+    "typescript/use-unknown-in-catch-callback-variable": "error",
+    "unicorn/error-message": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
+    "vitest/expect-expect": ["error", { "assertFunctionNames": ["expect*", "assert*"] }],
+    "vitest/no-conditional-expect": "error",
+    "vitest/no-disabled-tests": "error",
+    "vitest/no-identical-title": "error",
+    "vitest/require-to-throw-message": "error",
+    // Vitest's expect takes a failure message as its second argument.
+    "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+    // Off by choice.
+    "react/incompatible-library": "off",
+    "react/preserve-manual-memoization": "off",
+    "typescript/unbound-method": "off",
+    "vitest/require-mock-type-parameters": "off"
+  },
+  "overrides": [
+    {
+      // Only the API client talks to the network: it adds the owner key and turns
+      // error responses into errors.
+      "files": ["src/**"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          { "name": "fetch", "message": "Call the y2pilot API through src/lib/api.ts." }
+        ]
+      }
+    },
+    {
+      "files": ["src/lib/api.ts", "src/**/*.test.ts"],
+      "rules": { "no-restricted-globals": "off" }
+    },
+    {
+      // The popup and the YouTube page don't change playlists themselves. They ask the
+      // service worker (src/background.ts) through src/lib/messages.ts, so a single
+      // context writes to storage and calls the API.
+      "files": ["src/popup/**", "src/content/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/lib/api.ts", "**/lib/playlists.ts", "**/background.ts"],
+                "message": "Send a message with src/lib/messages.ts instead."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "jsx-a11y": {
+      "polymorphicPropName": null,
+      "components": {},
+      "attributes": {}
+    },
+    "react": {
+      "formComponents": [],
+      "linkComponents": [],
+      "version": null,
+      "componentWrapperFunctions": []
+    }
+  },
+  "env": {
+    "builtin": true
+  },
+  "globals": {},
+  "ignorePatterns": ["node_modules", "dist", "coverage"],
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error"
+  }
+}
